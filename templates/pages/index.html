@@ -87,13 +87,9 @@
             <!-- /.card-header -->
             <!-- form start -->
             <form method="POST" enctype="multipart/form-data"  >
+              {% csrf_token %}
               <div class="card-body">
-                <input type="text" class="form-control">
-                <input type="text" class="form-control">
-                <input type="text" class="form-control">
-                <input type="text" class="form-control">
-                <input type="text" class="form-control">
-                <small id='totalrente' class="form-text text-muted"></small>
+                {{form}}
               </div>
               <!-- /.card-body -->
               <div class="card-footer">
@@ -112,19 +108,11 @@
           <div class="row justify-content-center mb-3">
             <div class="col-4 ">
               <ul class="nav">
-
-                <li class="nav-item ">
-                  <a id="" class="nav-link bg-primary" href="#">تاريخ</a>
-                </li>
-                <li class="nav-item ">
-                  <a id="" class="nav-link bg-primary" href="#">فن</a>
-                </li>
-                <li class="nav-item ">
-                  <a id="" class="nav-link bg-primary" href="#">ثقافة</a>
-                </li>
-                <li class="nav-item ">
-                  <a id="" class="nav-link bg-primary" href="#">رومانسية</a>
-                </li>
+                {% for category in categorys|slice:'5' %}
+                  <li class="nav-item ">
+                    <a id="" class="nav-link bg-primary" href="#">{{category.name}}</a>
+                  </li>
+                {% endfor %}
               </ul>
             </div>
           </div>
@@ -150,8 +138,11 @@
                 <!-- Button trigger modal -->
                   </div>
                 </div>
-
+                {% if book.photo_book  %}
                 <div style="background: url({{book.photo_book.url}}); background-size: cover;" class="widget-user-header bg-info">
+                  {% else %}
+                  <div class="widget-user-header bg-info">
+                  {% endif %}
                   <h3 class="widget-user-username">{{book.title}}</h3>
                   <h5 class="widget-user-desc">{{book.auther}}</h5>
                 </div>
@@ -172,8 +163,13 @@
                         <!-- /.col -->
                     <div class="col-sm-4 border-right">
                       <div class="description-block">
-                        <h5 class="description-header">${{book.price}}</h5>
-                        <span class="description-text">السعر</span>
+                        {% if book.price %}
+                          <h5 class="description-header">${{book.price}}</h5>
+                          <span class="description-text">السعر</span>
+                        {% elif book.retal_price_day %}
+                          <h5 class="description-header">${{book.retal_price_day}}</h5>
+                          <span class="description-text">في اليوم</span>
+                        {% endif %}
                       </div>
                       <!-- /.description-block -->
                     </div>
