@@ -109,7 +109,7 @@
             <div class="col-4 ">
               <ul class="nav">
                 {% for category in categorys|slice:'5' %}
-                  <li class="nav-item ">
+                  <li class="nav-item category-{{category.id}}">
                     <a id="" class="nav-link bg-primary" href="#">{{category.name}}</a>
                   </li>
                 {% endfor %}
@@ -123,7 +123,7 @@
             {% for book in books %}
 
           <!-- الكتب -->
-              <div id="" class="col-md-4">
+              <div id="" class="col-md-4 hide book-category-{{book.category.id}} book-status-{{book.status}}">
                   <!-- Widget: user widget style 1 -->
                 <div id="" class="card card-widget widget-user ">
                   <!-- Add the bg color to the header using any of the bg-* classes -->
@@ -156,7 +156,7 @@
                     <div class="col-sm-4 border-right">
                       <div class="description-block">
                         <h5 class="description-header">{{book.pages}}</h5>
-                        <span class="description-text">صفحة</span>
+                        <span class="description-text">تصنيف {{ book.category }}</span>
                       </div>
                       <!-- /.description-block -->
                     </div>

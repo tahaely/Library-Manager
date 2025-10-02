@@ -205,6 +205,18 @@ $(function () {
   $('#backcat').click(()=>{
     $('#category-form').hide()
   })
+
+  {% for book in books %}
+    $('.category-{{book.category.id}}').click(() => {
+      $('.hide').hide()
+      $('.book-category-{{book.category.id}}').show()
+    })
+
+    $('.status-{{book.status}}').click(() => {
+      $('.hide').hide()
+      $('.book-status-{{book.status}}').show()
+    })
+  {% endfor %}
 </script>
 
 </body>
