@@ -45,13 +45,16 @@
                         <p  class="text-light"> Add New </p>
                     </a>
                   </li>
-              <form id="cat" method="POST">
+                  <div id="category-form">
 
-                  <input type="text" class="form-control">
-
-                  <button type="submit" class="btn btn-success">save</button>
-                  <button id="backcat" class="btn btn-primary ">back</button>
-              </form>
+                    <form id="cat" method="POST">
+                      {% csrf_token %} 
+                      {{ form_category }}
+                      
+                      <button type="submit" class="btn btn-success">save</button>
+                      <button id="backcat" class="btn btn-primary ">back</button>
+                    </form>
+                  </div>
               {% for category in categorys %}
                   <li style="cursor: pointer;" class="nav-item">
                     <a id="" class="nav-link">
