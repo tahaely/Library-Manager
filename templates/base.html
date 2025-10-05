@@ -96,14 +96,14 @@ $(function () {
           backgroundColor: '#007bff',
           borderColor    : '#007bff',
           data           : [
-               '50',
+               '{{total_sold}}',
           ]
         },
         {
           backgroundColor: '#ced4da',
           borderColor    : '#ced4da',
           data           : [
-                '30',
+                '{{total_rental}}',
           ]
         }
       ]
@@ -198,6 +198,11 @@ $(function () {
 
 </script>
 <script>
+
+  $('#rental-days').keyup(()=>{
+    $('#rental-total-price').val($('#rental-days').val() * $('#rental-price').val())
+  })
+
   $('#category-form').hide()
   $('#addcat').click(()=>{
     $('#category-form').show()

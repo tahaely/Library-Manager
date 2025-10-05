@@ -18,6 +18,18 @@ def index(req):
             new_category.save()
 
 
+    
+    total_rental = 0
+    total_sold = 0
+    total_books = 0
+
+    for book in Book.objects.all():
+        if book.status == 'rental' and book.total_rental_price:
+            total_rental += book.total_rental_price
+        elif book.status == 'sold' and book.price :
+            total_sold += book.price
+    total_books = total_rental + total_sold
+
     context = {
         'categorys':Category.objects.all(),
         'books': Book.objects.all(),
@@ -27,6 +39,9 @@ def index(req):
         'books_availble':Book.objects.filter(status='availble').count(),
         'books_sold':Book.objects.filter(status='sold').count(),
         'books_rental':Book.objects.filter(status='rental').count(),
+        'total_sold': total_sold,
+        'total_rental': total_rental,
+        'total_books': total_books,
     }
 
     return render(req, 'pages/index.html',context)
@@ -55,8 +70,17 @@ def update(req, id):
 
 
 def books(req):
+    books = Book.objects.all()
+    title = None
+    
+    if 'search_name' in req.GET:
+        title = req.GET['search_name']
+        if title:
+            books = books.filter(title__icontains=title)
+
     context = {
         'categorys':Category.objects.all(),
-        'books': Book.objects.all(),
+        'books': books,
+        'form_category':CategoryForm,
     }
     return render(req, 'pages/books.html',context)
