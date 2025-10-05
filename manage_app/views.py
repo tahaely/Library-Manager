@@ -23,6 +23,10 @@ def index(req):
         'books': Book.objects.all(),
         'form':BookForm,
         'form_category':CategoryForm,
+        'all_books':Book.objects.filter(active=True).count(),
+        'books_availble':Book.objects.filter(status='availble').count(),
+        'books_sold':Book.objects.filter(status='sold').count(),
+        'books_rental':Book.objects.filter(status='rental').count(),
     }
 
     return render(req, 'pages/index.html',context)
