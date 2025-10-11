@@ -11,3 +11,5 @@ staticfiles/
 
 .DS_Store
 *.swp
+
+.idea
